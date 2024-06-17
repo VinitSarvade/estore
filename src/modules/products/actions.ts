@@ -6,6 +6,7 @@ import { cookies } from 'next/headers';
 import { Prisma } from '@prisma/client';
 
 import { createClient } from '@/lib/supabase/server-client';
+import { prisma } from '@estore/prisma';
 
 import { ErrorType } from './types';
 

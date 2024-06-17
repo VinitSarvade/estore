@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation';
 
-import { prisma } from '@estore/prisma';
-
 import ProductAttributes from './components/product-attributes';
 import ProductColors from './components/product-colors';
 import ProductImages from './components/product-images';
