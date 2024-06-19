@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 import * as v from 'valibot';
 
@@ -122,5 +123,5 @@ export async function placeOrder() {
   ]);
 
   revalidatePath('/', 'layout');
-  return order;
+  return redirect('/orders');
 }

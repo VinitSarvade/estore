@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { Loader2Icon } from 'lucide-react';
+import { Loader2Icon, ShoppingBagIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -19,11 +19,7 @@ export default function PlaceOrderButton({
 
   const handleOrderPlacement = async () => {
     setIsLoading(true);
-
-    const order = await placeOrder();
-
-    console.log({ order });
-
+    await placeOrder();
     setIsLoading(false);
   };
 
@@ -34,8 +30,9 @@ export default function PlaceOrderButton({
       onClick={handleOrderPlacement}
       disabled={isLoading}
     >
-      {isLoading && <Loader2Icon className="animate-spin" />}
-      {buttonText}
+      {isLoading && <Loader2Icon className="animate-spin mr-2" />}
+      {!isLoading && <ShoppingBagIcon className="mr-2" />}
+      <span className="font-semibold text-lg">{buttonText}</span>
     </Button>
   );
 }
