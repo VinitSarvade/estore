@@ -103,9 +103,10 @@ export async function placeOrder() {
             data: cart.Items.map((item) => ({
               productId: item.productId,
               quantity: item.quantity,
-              price: item.Product.price,
+              price: item.Product.salePrice ?? item.Product.price,
               sizeId: item.sizeId,
-              subtotal: item.Product.price * item.quantity,
+              subtotal:
+                (item.Product.salePrice ?? item.Product.price) * item.quantity,
               productSnapshot: item.Product,
             })),
           },
