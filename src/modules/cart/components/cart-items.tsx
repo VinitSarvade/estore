@@ -1,5 +1,4 @@
-import Image from 'next/image';
-
+import ProductImage from '@/components/product-image';
 import { formatCurrency } from '@/lib/utils/format';
 
 import { CartItem } from '../types';
@@ -16,7 +15,7 @@ export default function CartItems({ cartItems, cartId }: CartItemsProps) {
       className="flex gap-4 lg:gap-8 border-b lg:shadow-md lg:rounded overflow-clip"
       key={item.id}
     >
-      <Image
+      <ProductImage
         src={`https:${item.product.image}`}
         alt={item.product.name}
         width={120}

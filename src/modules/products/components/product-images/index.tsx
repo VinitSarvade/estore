@@ -1,11 +1,10 @@
-import Image from 'next/image';
+import type { ProductImage as ProductImageData } from '@prisma/client';
 
-import { ProductImage } from '@prisma/client';
-
+import ProductImage from '@/components/product-image';
 import { cn } from '@/lib/utils/cn';
 
 interface ImageProps {
-  images: ProductImage[];
+  images: ProductImageData[];
 }
 
 export default function ProductImages({ images }: ImageProps) {
@@ -26,7 +25,7 @@ export default function ProductImages({ images }: ImageProps) {
               'flex-shrink-0 snap-center snap-always',
             )}
           >
-            <Image
+            <ProductImage
               src={`https:${media.image}`}
               className={cn(
                 'object-cover',

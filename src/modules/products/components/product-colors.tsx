@@ -1,13 +1,13 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import { Product, ProductImage } from '@prisma/client';
+import type { Product, ProductImage as ProductImageData } from '@prisma/client';
 
+import ProductImage from '@/components/product-image';
 import { cn } from '@/lib/utils/cn';
 import { getSlugFromCodeAndName } from '@/lib/utils/url';
 
 interface ProductColors extends Pick<Product, 'id' | 'name' | 'code'> {
-  ProductImages: Pick<ProductImage, 'id' | 'thumbnail' | 'image'>[];
+  ProductImages: Pick<ProductImageData, 'id' | 'thumbnail' | 'image'>[];
 }
 
 interface ProductColorsProps {
@@ -37,7 +37,7 @@ export default function ProductColors({
                 code === currentCode && 'border-ring',
               )}
             >
-              <Image
+              <ProductImage
                 alt={name}
                 src={`https:${image.thumbnail}`}
                 className="border-2 border-white object-cover object-top"

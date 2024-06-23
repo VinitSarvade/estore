@@ -1,7 +1,6 @@
-import Image from 'next/image';
-
 import { useIntersectionObserver } from 'usehooks-ts';
 
+import ProductImage from '@/components/product-image';
 import { cn } from '@/lib/utils/cn';
 
 import { ProductListing } from '../types';
@@ -63,7 +62,7 @@ export default function ProductListItem(props: ProductListItemProps) {
       ref={ref}
     >
       <div className="relative product-list-image-height">
-        <Image
+        <ProductImage
           src={imageSrc}
           blurDataURL={thumbnailSrc}
           placeholder="blur"
