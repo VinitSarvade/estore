@@ -1,11 +1,7 @@
 import { ResolvedMetadata, ResolvingMetadata } from 'next';
 
 import cloudflareLoader from '@/lib/utils/cf-image';
-import {
-  getProductCodeAndNameFromSlug,
-  getSlugFromCodeAndName,
-  normalizeUrl,
-} from '@/lib/utils/url';
+import { getSlugFromCodeAndName, normalizeUrl } from '@/lib/utils/url';
 import { prisma } from '@estore/prisma';
 
 export { default } from '@/modules/products/product-details.page';
@@ -14,7 +10,7 @@ export async function generateMetadata(
   { params }: { params: { productSlug: string } },
   parent: ResolvingMetadata,
 ): Promise<ResolvedMetadata | null> {
-  const [productCode] = getProductCodeAndNameFromSlug(params.productSlug);
+  const productCode = params.productSlug.split('-').pop();
   const product = await prisma.product.findFirst({
     select: {
       name: true,
