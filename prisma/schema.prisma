@@ -74,6 +74,8 @@ model Product {
   OrderItem           OrderItem[]
 
   @@unique([code, productGroupId])
+  @@index([productGroupId])
+  @@index([categoryId])
   @@map("products")
 }
 
@@ -85,6 +87,7 @@ model ProductImage {
   fullscreen String?
   Product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
+  @@index([productId])
   @@map("product_images")
 }
 
@@ -99,6 +102,7 @@ model ProductSizes {
   CartItem      CartItem[]
   OrderItem     OrderItem[]
 
+  @@index([productId])
   @@map("product_sizes")
 }
 
@@ -129,6 +133,7 @@ model ProductAttributes {
   value     String[]
   Product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
+  @@index([productId])
   @@map("product_attributes")
 }
 
@@ -166,6 +171,7 @@ model Order {
   updatedAt  DateTime    @updatedAt
   OrderItems OrderItem[]
 
+  @@index([userId])
   @@map("orders")
 }
 
@@ -184,6 +190,7 @@ model OrderItem {
   Product         Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
   ProductSize     ProductSizes @relation(fields: [sizeId], references: [id], onDelete: Cascade)
 
+  @@index([orderId])
   @@map("order_items")
 }
 
