@@ -16,7 +16,7 @@ export async function generateMetadata(
       name: true,
       description: true,
       ProductGroup: { select: { name: true } },
-      ProductImages: { select: { image: true } },
+      ProductImages: { select: { image: true }, orderBy: { id: 'asc' } },
     },
     where: {
       code: productCode,

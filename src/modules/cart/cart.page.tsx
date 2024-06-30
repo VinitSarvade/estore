@@ -43,7 +43,7 @@ const getUserCart = async (): Promise<
             'id', p.id,
             'name', p.name,
             'price', COALESCE(p."salePrice", p.price),
-            'image', (SELECT pi.image FROM product_images pi WHERE pi."productId" = p.id LIMIT 1),
+            'image', (SELECT pi.image FROM product_images pi WHERE pi."productId" = p.id ORDER BY pi.id LIMIT 1),
             'productGroup', json_build_object(
               'name', pg.name
             ),

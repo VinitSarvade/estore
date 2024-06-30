@@ -32,6 +32,7 @@ export async function getPaginatedProductsByCategoryValue(
               thumbnail: true,
               image: true,
             },
+            orderBy: { id: 'asc' },
             take: 1,
           },
           ProductAttributes: {

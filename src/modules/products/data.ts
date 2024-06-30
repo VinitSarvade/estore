@@ -17,13 +17,14 @@ export async function getProduct(slug: string) {
               name: true,
               ProductImages: {
                 select: { id: true, thumbnail: true, image: true },
+                orderBy: { id: 'asc' },
                 take: 1,
               },
             },
           },
         },
       },
-      ProductImages: true,
+      ProductImages: { orderBy: { id: 'asc' } },
       ProductAttributes: true,
       ProductSizes: true,
     },
@@ -60,6 +61,7 @@ export async function getPaginatedProductsByCategoryValue(
               thumbnail: true,
               image: true,
             },
+            orderBy: { id: 'asc' },
             take: 1,
           },
           ProductAttributes: {
