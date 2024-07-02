@@ -29,7 +29,7 @@ export async function updateCartItem(formData: FormData) {
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
 
-  const { error } = await supabase.auth.getUser();
+  const { error, data } = await supabase.auth.getUser();
   if (error) {
     return { error };
   }
@@ -40,6 +40,7 @@ export async function updateCartItem(formData: FormData) {
     await prisma.cartItem.delete({
       where: {
         cartId_productId: { cartId, productId },
+        Cart: { userId: data.user.id },
       },
     });
 
@@ -49,6 +50,7 @@ export async function updateCartItem(formData: FormData) {
   await prisma.cartItem.update({
     where: {
       cartId_productId: { cartId, productId },
+      Cart: { userId: data.user.id },
     },
     data: {
       quantity: quantity,
